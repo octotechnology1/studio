@@ -1,47 +1,69 @@
 {
   "title": "OctoTechnology — hry, aplikácie a kanály na YouTube",
-  "desc": "Nezávislé štúdio, ktoré tvorí detské hry, aplikácie pre rodinu a kanály na YouTube. Kocúr Mark, Plusik, Majstro.",
+  "desc": "OctoTechnology je malé nezávislé štúdio: detské hry a videá s kocúrom Markom, rodinný denník Plusik a aplikácia Majstro pre remeselníkov.",
   "nav": "Menu",
   "nav_projects": "Projekty",
   "nav_about": "Štúdio",
   "nav_contact": "Kontakt",
-  "h1": "Tvoríme hry, aplikácie a kanály na YouTube",
-  "lead": "OctoTechnology je malé nezávislé štúdio. Tvoríme projekty pre deti, rodičov aj remeselníkov.",
+  "h1": "Tvoríme hry, aplikácie a videá",
+  "lead": "Milé hry s kocúrom Markom, denník choroby pre rodiny a pomocník s papiermi pre remeselníkov. Všetko robí jedno malé nezávislé štúdio.",
   "cta_projects": "Pozrieť projekty",
   "cta_youtube": "Kanály na YouTube",
   "octo_alt": "Tyrkysová chobotnica, symbol OctoTechnology",
   "projects": "Naše projekty",
   "mark_for": "Pre deti od 2 do 7 rokov",
   "mark_name": "Kocúr Mark",
-  "mark_text": "Ryšavý kocúr v okrúhlych okuliaroch sa hrá, číta rozprávky a kreslí s najmenšími. Šesť aplikácií a videá na YouTube.",
+  "mark_text": "Ryšavý kocúr v okrúhlych okuliaroch pre deti od 2 do 7 rokov. Skladá autá, riadi vlaky, kreslí a rozpráva rozprávky. Bez reklám a prehrať sa nedá.",
   "mark_cta": "Otvoriť stránku Marka",
   "plusik_for": "Pre rodičov",
-  "plusik_text": "Denník na čas, keď je dieťa choré: teplota, príznaky, lieky a pripomienky na jednom mieste, spoločnom pre celú rodinu.",
+  "plusik_text": "Teplota, lieky, príznaky a pripomienky v jednom denníku pre celú rodinu. Správa pre lekára je hotová v PDF.",
   "plusik_note": "Vo vývoji pre iPhone. Plusik je denník, nie zdravotnícka pomôcka.",
   "plusik_cta": "O aplikácii Plusik",
   "privacy": "Zásady ochrany súkromia",
   "support": "Podpora",
-  "yt_title": "Naše kanály na YouTube",
-  "yt_text": "Videá s kocúrom Markom, pre každý jazyk samostatný kanál.",
+  "yt_title": "Mark na YouTube",
+  "yt_text": "Každý jazyk má vlastný kanál.",
   "yt_en": "Angličtina",
   "yt_sk": "Slovenčina",
   "yt_cs": "Čeština",
-  "about_title": "O štúdiu",
-  "about_1": "OctoTechnology je nezávislé štúdio. Postavy, hry aj videá tvoríme sami.",
-  "about_2": "V našich detských aplikáciách nie sú reklamy a nedá sa v nich prehrať. Každý projekt má vlastnú stránku a za všetkými stojí štúdio.",
+  "about_title": "Malé štúdio, ktoré má veľa rúk",
+  "about_1": "Sami kreslíme postavy, píšeme rozprávky, tvoríme aplikácie a videá. Preto tu všetko pôsobí, akoby to vytvorila jedna ruka.",
+  "about_2": "Detské aplikácie sú bez reklám. Každý projekt má vlastnú stránku a za všetkými stojí štúdio.",
   "contact_title": "Napíšte nám",
-  "contact_text": "Otázky, nápady a spätná väzba ku ktorémukoľvek projektu.",
+  "contact_text": "Otázky, nápady alebo názor na ktorýkoľvek projekt.",
   "policies": "Zásady ochrany súkromia",
   "apps": {
-    "twomeows": "TwoMeows",
-    "marks-garage": "Markova garáž",
-    "mark-the-cat": "Mačiatko Mark",
-    "marks-art": "Markove maľovanky",
-    "marks-home": "Markov domček",
-    "marks-trains": "Markove vláčiky"
+    "twomeows": [
+      "TwoMeows",
+      "Dvojjazyčné audiorozprávky, ktoré učia druhý jazyk"
+    ],
+    "marks-garage": [
+      "Markova garáž",
+      "Postav auto, natankuj, pracuj a umy ho!"
+    ],
+    "mark-the-cat": [
+      "Mačiatko Mark",
+      "30 jemných náučných hier na zelenom ostrove"
+    ],
+    "marks-art": [
+      "Markove maľovanky",
+      "Maľovanky, ktoré ožívajú"
+    ],
+    "marks-home": [
+      "Markov domček",
+      "„Už som veľký — pomáham!“ Útulná hra o domove"
+    ],
+    "marks-trains": [
+      "Markove vláčiky",
+      "Postav vlak, pripoj vagóny — a ide sa!"
+    ]
   },
   "maj_for": "Pre remeselníkov",
-  "maj_text": "Povedzte, čo treba urobiť, a ponuka je hotová. Ceny z cenníka majstra, doklad v jazyku klienta, potom faktúra a prehľad, kto ešte nezaplatil.",
+  "maj_text": "Remeselník povie, čo treba urobiť. Aplikácia doplní ceny z jeho cenníka, pripraví doklad v jazyku klienta a ukáže, kto ešte nezaplatil.",
   "maj_note": "Pripravujeme pre iPhone a Android.",
-  "maj_cta": "Otvoriť stránku Majstro"
+  "maj_cta": "Otvoriť stránku Majstro",
+  "plusik_h": "Plusik si pamätá všetko, keď je dieťa choré",
+  "maj_h": "Majstro zmení slová na cenovú ponuku",
+  "yt_soon": "Prvé české videá už pripravujeme",
+  "yt_open": "Otvoriť kanál"
 }

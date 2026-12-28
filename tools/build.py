@@ -6,7 +6,6 @@
 """
 import html
 import json
-import re
 from pathlib import Path
 
 SITE_URL = "https://octotechnology.dev/"            # домен студии
@@ -31,23 +30,61 @@ def url(lang):
     return SITE_URL + ("" if lang == "en" else lang + "/")
 
 
+# Рисованное море. Дно первого экрана (SAND) продолжается фоном раздела Марка.
+def coral(x, y, k, c, flip=1):
+    return (f'<g transform="translate({x} {y}) scale({k * flip} {k})" stroke="{c}" stroke-linecap="round" fill="none">'
+            '<path stroke-width="17" d="M0 0C-4-40 2-70 0-118M0-42C-8-66-42-62-44-104M0-62C10-84 40-80 42-126"/><path stroke-width="12" d="M-42-82C-58-88-66-100-66-120M42-104C58-108 66-120 64-140M0-96C-8-110-16-118-16-138"/></g>')
+
+
+def weed(x, y, h, c, d=0):
+    return f'<path class="weed" style="animation-delay:-{d}s" fill="{c}" d="M{x - 9} {y}C{x - 34} {y - h * .35:.0f} {x + 16} {y - h * .6:.0f} {x - 6} {y - h}C{x + 40} {y - h * .62:.0f} {x - 4} {y - h * .32:.0f} {x + 11} {y}Z"/>'
+
+
+FISH = '<path d="M0 0C14-15 40-15 54 0C40 15 14 15 0 0L-17-12L-12 0L-17 12Z"/>'
+SEA = f'''<svg class="rays" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="#a9fff2"><path opacity=".10" d="M820-20H960L560 900H260Z"/><path opacity=".08" d="M1040-20H1110L1010 900H800Z"/><path opacity=".09" d="M1200-20H1370L1590 900H1240Z"/><path opacity=".06" d="M610-20H660L190 900H40Z"/></g></svg>
+      <svg class="floor" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path fill="#0b6673" d="M0 210C120 150 190 190 300 140S520 200 660 150S900 70 1040 130S1300 90 1420 120S1540 100 1600 80V420H0Z"/>
+        <g fill="#7fe3da" opacity=".75"><g class="fish"><g transform="translate(250 226) scale(.62)">{FISH}</g><g transform="translate(312 254) scale(.5)">{FISH}</g><g transform="translate(196 262) scale(.46)">{FISH}</g></g></g>
+        <path fill="#084f5e" d="M0 268C90 214 170 254 270 236S440 300 600 262S820 196 960 236S1190 282 1330 214S1520 190 1600 176V420H0Z"/>
+        {weed(96, 330, 190, "#0f8a7d")}{weed(134, 336, 140, "#13a08d", 2)}{weed(1492, 316, 230, "#0f8a7d", 1)}{weed(1534, 322, 170, "#13a08d", 3)}{weed(724, 352, 110, "#0f8a7d", 2)}
+        {coral(210, 362, .95, "#ff7a5c")}{coral(1396, 352, 1.15, "#ff7a5c", -1)}{coral(1296, 372, .6, "#c65a8f")}{coral(300, 380, .55, "#c65a8f", -1)}{coral(1010, 372, .72, "#ff7a5c")}{coral(948, 366, .42, "#c65a8f", -1)}{weed(560, 356, 130, "#13a08d", 1)}
+        <path fill="#ffb14e" d="M0 336C160 296 300 352 470 346S760 322 930 348S1250 360 1390 326S1540 312 1600 318V420H0Z"/>
+        <path fill="#ffc46b" d="M0 366C200 330 330 378 520 374S820 350 990 376S1290 388 1430 356S1560 348 1600 352V421H0Z"/>
+        <g fill="#ffb14e"><ellipse cx="690" cy="398" rx="26" ry="5"/><ellipse cx="1130" cy="398" rx="34" ry="5"/><ellipse cx="120" cy="388" rx="22" ry="4"/></g>
+        <g transform="translate(618 384) rotate(-14)"><path fill="#ff7a5c" stroke="#e2583c" stroke-width="3" stroke-linejoin="round" d="M0-27L8-9L27-8L12 5L17 24L0 13L-17 24L-12 5L-27-8L-8-9Z"/></g>
+      </svg>'''
+DEEP = f'''<svg class="floor" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path fill="#073c48" d="M0 210C160 130 330 250 520 206S860 120 1060 196S1400 236 1600 130V420H0Z"/>
+        {weed(1130, 330, 180, "#0b5a5c", 1)}{weed(1500, 330, 250, "#0b5a5c")}{weed(1548, 336, 170, "#0d6a68", 2)}{weed(60, 350, 150, "#0b5a5c", 3)}
+        {coral(1420, 350, .9, "#8c4a50")}{coral(1180, 372, .5, "#6b3a5c", -1)}
+        <path fill="#04252e" d="M0 330C240 280 460 350 760 326S1290 300 1600 336V421H0Z"/>
+      </svg>'''
+WAVE = "M-40 150 H250 C310 150 322 70 380 70 S450 228 510 228 S580 48 640 48 S710 228 770 228 S840 80 900 80 S970 150 1030 150 H1640"
+TAPE = "".join(f'<path class="{c}" d="{WAVE}"/>' for c in ("t-edge", "t-body", "t-tick", "t-five"))
+VIDEOS = {"yt_en": ["bEHJvqeY7do", "1Apke6_GItw", "m4APx9CTZGc"], "yt_sk": ["E8UerQ-d4yY", "r7MAVkxqp_U", "zXyL-duy-zs"], "yt_cs": []}   # обложки: assets/yt/<id>.webp
+
+
 def page(lang):
     d = json.loads((ROOT / f"content/{lang}.json").read_text(encoding="utf-8"))
     t = {k: html.escape(v) for k, v in d.items() if isinstance(v, str)}
-    for k in ("h1", "yt_title"):   # «YouTube-каналы» не рвётся по дефису
-        t[k] = re.sub(r"(YouTube-\w+)", r'<span class="nb">\1</span>', t[k])
     r = "" if lang == "en" else "../"
+    a = r + "assets/"
     m = MARK_URL + ("" if lang == "en" else lang + "/")
     alt = "".join(f'  <link rel="alternate" hreflang="{l}" href="{url(l)}">\n' for l in LANGS)
     langs = "".join(f'<a href="{r}{"" if l == "en" else l + "/"}index.html" lang="{l}"{" aria-current=page" if l == lang else ""}>{n}</a>'
                     for l, n in LANGS.items())
-    apps = "".join(f'<li><a href="{m}apps/{a}/"><img src="{r}assets/apps/{a}.webp" alt="" width="72" height="72" loading="lazy">'
-                   f'<span>{html.escape(d["apps"][a])}</span></a></li>' for a in APPS)
-    yt = "".join(f'<li><a href="https://www.youtube.com/@{nick}" target="_blank" rel="noopener"><span class="yt-lang">{t[k]}</span>'
-                 f'<strong>{name}</strong><span class="yt-nick">@{nick}</span><i aria-hidden="true"></i></a></li>' for k, name, nick in CHANNELS)
+    apps = "".join(f'<li><a href="{m}apps/{x}/"><img src="{a}scenes/{x}.webp" alt="" width="800" height="450" loading="lazy">'
+                   f'<strong>{html.escape(d["apps"][x][0])}</strong><span>{html.escape(d["apps"][x][1])}</span></a></li>' for x in APPS)
+    yt = ""
+    for k, name, nick in CHANNELS:
+        ch = f"https://www.youtube.com/@{nick}"
+        v = "".join(f'<a class="vid" href="https://www.youtube.com/watch?v={i}" target="_blank" rel="noopener" aria-label="{name}: YouTube"><img src="{a}yt/{i}.webp" alt="" width="640" height="360" loading="lazy"><i></i></a>' for i in VIDEOS[k])
+        v = v or f'<div class="soon"><p>{t["yt_soon"]}</p><img src="{a}mark-point.webp" alt="" width="454" height="520" loading="lazy"></div>'
+        yt += (f'<li><div class="ch"><h3>{name}</h3><p>{t[k]}</p><a class="txt" href="{ch}" target="_blank" rel="noopener">{t["yt_open"]}</a></div><div class="vids">{v}</div></li>')
     maj = f'<a class="btn" href="{MAJSTRO_URL}{"" if lang == "sk" else lang + "/"}">{t["maj_cta"]}</a>' if MAJSTRO_URL else ""
     ld = json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "OctoTechnology", "url": SITE_URL,
-                     "logo": SITE_URL + "assets/android-chrome-512.png", "email": EMAIL}, ensure_ascii=False)
+                     "logo": SITE_URL + "assets/android-chrome-512.png", "email": EMAIL,
+                     "sameAs": [f"https://www.youtube.com/@{n}" for _, _, n in CHANNELS]}, ensure_ascii=False)
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -55,7 +92,7 @@ def page(lang):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{t["title"]}</title>
   <meta name="description" content="{t["desc"]}">
-  <meta name="theme-color" content="#07343c">
+  <meta name="theme-color" content="#0c8f97">
   <link rel="canonical" href="{url(lang)}">
 {alt}  <link rel="alternate" hreflang="x-default" href="{SITE_URL}">
   <meta property="og:title" content="{t["title"]}">
@@ -65,98 +102,94 @@ def page(lang):
   <meta property="og:site_name" content="OctoTechnology">
   <meta property="og:image" content="{SITE_URL}assets/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="{r}assets/favicon.ico" sizes="48x48">
-  <link rel="icon" type="image/png" sizes="32x32" href="{r}assets/favicon-32.png">
-  <link rel="apple-touch-icon" href="{r}assets/apple-touch-icon-180.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="{a}favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="{a}favicon-32.png">
+  <link rel="apple-touch-icon" href="{a}apple-touch-icon-180.png">
+  <link rel="preload" href="{a}fonts/rounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{a}fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{r}style.css">
   <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-  <div class="top">
+  <div class="sea" id="top">
+      {SEA}
     <header class="bar">
-      <a class="logo" href="#top"><img src="{r}assets/octo.webp" alt="" width="34" height="42">OctoTechnology</a>
+      <a class="logo" href="#top"><img src="{a}octo.webp" alt="" width="34" height="42">OctoTechnology</a>
       <nav aria-label="{t["nav"]}"><a href="#projects">{t["nav_projects"]}</a><a href="#youtube">YouTube</a><a href="#about">{t["nav_about"]}</a><a href="#contact">{t["nav_contact"]}</a></nav>
       <div class="langs">{langs}</div>
     </header>
-    <section class="hero" id="top">
-      <div>
+    <div class="hero">
+      <div class="hero-text">
         <h1>{t["h1"]}</h1>
         <p>{t["lead"]}</p>
-        <div class="row"><a class="btn" href="#projects">{t["cta_projects"]}</a><a class="btn line" href="#youtube">{t["cta_youtube"]}</a></div>
+        <a class="btn" href="#projects">{t["cta_projects"]}</a>
       </div>
-      <picture><source srcset="{r}assets/octo.webp" media="(prefers-reduced-motion: reduce)"><img src="{r}assets/octo-hero.webp" alt="{t["octo_alt"]}" width="440" height="458"></picture>
-    </section>
+      <div class="octo">
+        <img class="live" src="{a}octo-still.webp" data-live="{a}octo-live.webp" data-small="{a}octo-hero.webp" alt="{t["octo_alt"]}" width="680" height="709" fetchpriority="high">
+        <a class="bub b1" href="#projects"><img src="{a}mark-head.webp" alt="{t["mark_name"]}" width="400" height="300"></a>
+        <a class="bub b2" href="#plusik"><img src="{a}plusik-face.webp" alt="Plusik" width="360" height="360"></a>
+        <a class="bub b3" href="#majstro"><img src="{a}majstro.webp" alt="Majstro" width="640" height="450"></a>
+        <a class="bub b4" href="#youtube" aria-label="YouTube"><i class="play"></i></a>
+        <s class="d1"></s><s class="d2"></s><s class="d3"></s><s class="d4"></s><s class="d5"></s>
+      </div>
+    </div>
   </div>
 
   <main>
-    <section id="projects" class="wrap">
-      <h2>{t["projects"]}</h2>
-
-      <article class="project mark">
-        <div class="project-text">
-          <p class="for">{t["mark_for"]}</p>
-          <h3>{t["mark_name"]}</h3>
-          <p>{t["mark_text"]}</p>
-          <a class="btn" href="{m}">{t["mark_cta"]}</a>
-        </div>
-        <img class="hero-img" src="{r}assets/mark.webp" alt="{t["mark_name"]}" width="400" height="520" loading="lazy">
-        <ul class="apps">{apps}</ul>
-      </article>
-
-      <article class="project plusik">
-        <div class="project-text">
-          <p class="for">{t["plusik_for"]}</p>
-          <h3>Plusik</h3>
-          <p>{t["plusik_text"]}</p>
-          <p class="note">{t["plusik_note"]}</p>
-          <div class="row"><a class="btn" href="{m}apps/plusik/">{t["plusik_cta"]}</a>
-          <a class="txt" href="{MARK_URL}apps/plusik/privacy-ios.html">{t["privacy"]}</a><a class="txt" href="{MARK_URL}apps/plusik/support.html">{t["support"]}</a></div>
-        </div>
-        <img class="icon-img" src="{r}assets/apps/plusik.webp" alt="Plusik" width="256" height="256" loading="lazy">
-      </article>
-
-      <article class="project majstro">
-        <div class="project-text">
-          <p class="for">{t["maj_for"]}</p>
-          <h3>Majstro</h3>
-          <p>{t["maj_text"]}</p>
-          <p class="note">{t["maj_note"]}</p>
-          {maj}
-        </div>
-        <img class="maj-img" src="{r}assets/majstro.webp" alt="Majstro" width="640" height="450" loading="lazy">
-      </article>
-    </section>
-
-    <section id="youtube" class="wrap">
-      <h2>{t["yt_title"]}</h2>
-      <p class="sub">{t["yt_text"]}</p>
-      <ul class="channels">{yt}</ul>
-    </section>
-
-    <section id="about" class="about">
+    <section id="projects" class="mark">
       <div class="wrap">
-        <div><h2>{t["about_title"]}</h2><img class="intro" src="{r}assets/logo-still.webp" data-anim="{r}assets/logo-anim.webp" alt="OctoTechnology" width="800" height="467"></div>
-        <div><p>{t["about_1"]}</p><p>{t["about_2"]}</p></div>
+        <div class="mark-head"><h2>{t["mark_name"]}</h2><p>{t["mark_text"]}</p><a class="btn" href="{m}">{t["mark_cta"]}</a></div>
+        <img class="mark-img" src="{a}mark.webp" alt="" width="400" height="520">
+        <ul class="apps">{apps}</ul>
       </div>
     </section>
 
-    <section id="contact" class="wrap contact">
-      <h2>{t["contact_title"]}</h2>
-      <p class="sub">{t["contact_text"]}</p>
-      <a class="mail" href="mailto:{EMAIL}">{EMAIL}</a>
+    <section id="plusik" class="plusik">
+      <div class="wrap">
+        <div class="phones"><img src="{a}plusik-2.webp" alt="" width="600" height="1304" loading="lazy"><img src="{a}plusik-1.webp" alt="" width="600" height="1304" loading="lazy"></div>
+        <div class="txts"><img class="face" src="{a}plusik-face.webp" alt="" width="360" height="360" loading="lazy">
+          <h2>{t["plusik_h"]}</h2><p>{t["plusik_text"]}</p><p class="note">{t["plusik_note"]}</p>
+          <div class="row"><a class="btn" href="{m}apps/plusik/">{t["plusik_cta"]}</a><a class="txt" href="{MARK_URL}apps/plusik/privacy-ios.html">{t["privacy"]}</a><a class="txt" href="{MARK_URL}apps/plusik/support.html">{t["support"]}</a></div></div>
+      </div>
     </section>
+
+    <section id="majstro" class="majstro">
+      <svg class="tape" viewBox="0 0 1600 280" aria-hidden="true">{TAPE}</svg>
+      <div class="wrap">
+        <div class="txts"><img class="tool" src="{a}majstro.webp" alt="" width="640" height="450" loading="lazy"><h2>{t["maj_h"]}</h2><p>{t["maj_text"]}</p><p class="note">{t["maj_note"]}</p>{maj}</div>
+        <div class="phone"><img src="{a}majstro-{lang}.webp" alt="" width="560" height="1216" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section id="youtube" class="yt"><div class="wrap"><h2>{t["yt_title"]}</h2><p class="sub">{t["yt_text"]}</p><ul>{yt}</ul></div></section>
+
+    <section id="about" class="about"><div class="wrap">
+      <img class="intro" src="{a}logo-still.webp" data-anim="{a}logo-anim.webp" alt="OctoTechnology" width="800" height="467">
+      <div><h2>{t["about_title"]}</h2><p>{t["about_1"]}</p><p>{t["about_2"]}</p></div>
+    </div></section>
   </main>
 
-  <footer><div class="wrap"><span>© 2026 OctoTechnology</span><a href="{MARK_URL}privacy/">{t["policies"]}</a></div></footer>
+  <footer id="contact" class="deep">
+    {DEEP}
+    <div class="wrap">
+      <img class="bye" src="{a}octo-still.webp" alt="" width="680" height="709" loading="lazy">
+      <h2>{t["contact_title"]}</h2><p>{t["contact_text"]}</p>
+      <a class="mail" href="mailto:{EMAIL}">{EMAIL}</a>
+      <div class="foot"><span>© 2026 OctoTechnology</span><a href="{m}">{t["mark_name"]}</a><a href="{MARK_URL}privacy/">{t["policies"]}</a></div>
+    </div>
+  </footer>
   <script>
-    // логотип: осьминог заплывает один раз, когда раздел «О студии» виден
     (function () {{
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      // осьминог: сначала неподвижный кадр, живая версия подменяет его, когда загрузится целиком
+      var o = document.querySelector(".live"), n = new Image();
+      addEventListener("load", function () {{
+        n.onload = function () {{ o.src = n.src; }};
+        n.src = innerWidth < 900 ? o.dataset.small : o.dataset.live;
+      }});
+      // логотип: осьминог заплывает один раз, когда раздел «О студии» виден
       var i = document.querySelector(".intro");
-      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      new IntersectionObserver(function (e, o) {{ if (e[0].isIntersecting) {{ o.disconnect(); i.src = i.dataset.anim; }} }}, {{ threshold: .6 }}).observe(i);
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (e, w) {{ if (e[0].isIntersecting) {{ w.disconnect(); i.src = i.dataset.anim; }} }}, {{ threshold: .6 }}).observe(i);
     }})();
   </script>
 </body>
