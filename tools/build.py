@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 SITE_URL = "https://octotechnology.dev/"            # домен студии
-MARK_URL = "https://octotechnology1.github.io/"     # сайт Марка; после подключения домена -> https://markthecat.com/
+MARK_URL = "https://markthecat.com/"     # сайт Марка
 MAJSTRO_URL = ""     # сайт Majstro (словацкий в корне), например "https://getmajstro.com/"; пока пусто, кнопки на карточке нет
 EMAIL = "octo.technology.dev@gmail.com"
 LANGS = {"en": "EN", "uk": "УКР", "ru": "РУС", "sk": "SK"}
