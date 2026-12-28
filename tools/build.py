@@ -10,7 +10,8 @@ from pathlib import Path
 
 SITE_URL = "https://octotechnology.dev/"            # домен студии
 MARK_URL = "https://markthecat.com/"     # сайт Марка
-MAJSTRO_URL = ""     # сайт Majstro (словацкий в корне), например "https://getmajstro.com/"; пока пусто, кнопки на карточке нет
+MAJSTRO_URL = "https://majstro.octotechnology.dev/"     # словацкий в корне
+PLUSIK_URL = "https://plusik.octotechnology.dev/"       # английский в корне
 EMAIL = "octo.technology.dev@gmail.com"
 LANGS = {"en": "EN", "uk": "УКР", "ru": "РУС", "sk": "SK"}
 APPS = ["twomeows", "marks-garage", "mark-the-cat", "marks-art", "marks-home", "marks-trains"]
@@ -149,7 +150,7 @@ def page(lang):
         <div class="phones"><img src="{a}plusik-2.webp" alt="" width="600" height="1304" loading="lazy"><img src="{a}plusik-1.webp" alt="" width="600" height="1304" loading="lazy"></div>
         <div class="txts"><img class="face" src="{a}plusik-face.webp" alt="" width="360" height="360" loading="lazy">
           <h2>{t["plusik_h"]}</h2><p>{t["plusik_text"]}</p><p class="note">{t["plusik_note"]}</p>
-          <div class="row"><a class="btn" href="{m}apps/plusik/">{t["plusik_cta"]}</a><a class="txt" href="{MARK_URL}apps/plusik/privacy-ios.html">{t["privacy"]}</a><a class="txt" href="{MARK_URL}apps/plusik/support.html">{t["support"]}</a></div></div>
+          <div class="row"><a class="btn" href="{PLUSIK_URL}{"" if lang == "en" else lang + "/"}">{t["plusik_cta"]}</a><a class="txt" href="{PLUSIK_URL}privacy.html">{t["privacy"]}</a><a class="txt" href="{PLUSIK_URL}{"" if lang == "en" else lang + "/"}support.html">{t["support"]}</a></div></div>
       </div>
     </section>
 
