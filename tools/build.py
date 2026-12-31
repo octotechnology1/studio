@@ -6,6 +6,7 @@
 """
 import html
 import json
+import time
 from pathlib import Path
 
 SITE_URL = "https://octotechnology.dev/"            # домен студии
@@ -17,6 +18,7 @@ LANGS = {"en": "EN", "uk": "УКР", "ru": "РУС", "sk": "SK"}
 APPS = ["twomeows", "marks-garage", "mark-the-cat", "marks-art", "marks-home", "marks-trains"]
 CHANNELS = [("yt_en", "Mark the Cat", "MarkTheCatKids"), ("yt_sk", "Kocúr Mark", "KocurMarkSK"), ("yt_cs", "Kocour Mark", "KocourMarkCZ")]
 ROOT = Path(__file__).resolve().parent.parent
+VER = time.strftime("%Y%m%d%H%M")                  # номер версии у style.css и live.js: иначе у посетителей останутся старые из кэша
 
 
 def write(path, text):
@@ -65,6 +67,13 @@ TAPE = "".join(f'<path class="{c}" d="{WAVE}"/>' for c in ("t-edge", "t-body", "
 VIDEOS = {"yt_en": ["bEHJvqeY7do", "1Apke6_GItw", "m4APx9CTZGc"], "yt_sk": ["E8UerQ-d4yY", "r7MAVkxqp_U", "zXyL-duy-zs"], "yt_cs": []}   # обложки: assets/yt/<id>.webp
 
 
+def live_mark(a):
+    """Марк машет лапой и моргает. Слои делает ../mark/tools/live_cats.py (поза host), здесь их копия; движение в style.css."""
+    c = json.loads((ROOT / "content/mark-live.json").read_text(encoding="utf-8"))
+    return '<span class="mark-img live-cat">' + "".join(
+        f'<img class="{k}" src="{a}live/mark-{k}.webp" alt="" width="{v["w"]}" height="{v["h"]}" style="{v["css"]}">' for k, v in c.items()) + "</span>"
+
+
 def page(lang):
     d = json.loads((ROOT / f"content/{lang}.json").read_text(encoding="utf-8"))
     t = {k: html.escape(v) for k, v in d.items() if isinstance(v, str)}
@@ -108,7 +117,7 @@ def page(lang):
   <link rel="apple-touch-icon" href="{a}apple-touch-icon-180.png">
   <link rel="preload" href="{a}fonts/rounded.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{a}fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{r}style.css">
+  <link rel="stylesheet" href="{r}style.css?v={VER}">
   <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -126,7 +135,7 @@ def page(lang):
         <a class="btn" href="#projects">{t["cta_projects"]}</a>
       </div>
       <div class="octo">
-        <img class="live" src="{a}octo-still.webp" data-live="{a}octo-live.webp" data-small="{a}octo-hero.webp" alt="{t["octo_alt"]}" width="680" height="709" fetchpriority="high">
+        <span class="live" data-video="{a}video/octo"><img src="{a}octo-still.webp" alt="{t["octo_alt"]}" width="720" height="752" fetchpriority="high"></span>
         <a class="bub b1" href="#projects"><img src="{a}mark-head.webp" alt="{t["mark_name"]}" width="400" height="300"></a>
         <a class="bub b2" href="#plusik"><img src="{a}plusik-face.webp" alt="Plusik" width="360" height="360"></a>
         <a class="bub b3" href="#majstro"><img src="{a}majstro.webp" alt="Majstro" width="640" height="450"></a>
@@ -140,7 +149,7 @@ def page(lang):
     <section id="projects" class="mark">
       <div class="wrap">
         <div class="mark-head"><h2>{t["mark_name"]}</h2><p>{t["mark_text"]}</p><a class="btn" href="{m}">{t["mark_cta"]}</a></div>
-        <img class="mark-img" src="{a}mark.webp" alt="" width="400" height="520">
+        {live_mark(a)}
         <ul class="apps">{apps}</ul>
       </div>
     </section>
@@ -165,7 +174,7 @@ def page(lang):
     <section id="youtube" class="yt"><div class="wrap"><h2>{t["yt_title"]}</h2><p class="sub">{t["yt_text"]}</p><ul>{yt}</ul></div></section>
 
     <section id="about" class="about"><div class="wrap">
-      <img class="intro" src="{a}logo-still.webp" data-anim="{a}logo-anim.webp" alt="OctoTechnology" width="800" height="467">
+      <span class="intro" data-video="{a}video/logo" data-pause="7"><img src="{a}logo-still.webp" alt="OctoTechnology" width="800" height="467"></span>
       <div><h2>{t["about_title"]}</h2><p>{t["about_1"]}</p><p>{t["about_2"]}</p></div>
     </div></section>
   </main>
@@ -173,26 +182,13 @@ def page(lang):
   <footer id="contact" class="deep">
     {DEEP}
     <div class="wrap">
-      <img class="bye" src="{a}octo-still.webp" alt="" width="680" height="709" loading="lazy">
+      <span class="bye" data-video="{a}video/octo"><img src="{a}octo-still.webp" alt="" width="720" height="752" loading="lazy"></span>
       <h2>{t["contact_title"]}</h2><p>{t["contact_text"]}</p>
       <a class="mail" href="mailto:{EMAIL}">{EMAIL}</a>
       <div class="foot"><span>© 2026 OctoTechnology</span><a href="{m}">{t["mark_name"]}</a><a href="{MARK_URL}privacy/">{t["policies"]}</a></div>
     </div>
   </footer>
-  <script>
-    (function () {{
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      // осьминог: сначала неподвижный кадр, живая версия подменяет его, когда загрузится целиком
-      var o = document.querySelector(".live"), n = new Image();
-      addEventListener("load", function () {{
-        n.onload = function () {{ o.src = n.src; }};
-        n.src = innerWidth < 900 ? o.dataset.small : o.dataset.live;
-      }});
-      // логотип: осьминог заплывает один раз, когда раздел «О студии» виден
-      var i = document.querySelector(".intro");
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (e, w) {{ if (e[0].isIntersecting) {{ w.disconnect(); i.src = i.dataset.anim; }} }}, {{ threshold: .6 }}).observe(i);
-    }})();
-  </script>
+  <script src="{r}live.js?v={VER}"></script>
 </body>
 </html>
 '''
@@ -202,7 +198,7 @@ def main():
     for l in LANGS:
         write(("" if l == "en" else l + "/") + "index.html", page(l))
     write("404.html", '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-          '<title>Page not found — OctoTechnology</title><link rel="stylesheet" href="/style.css"></head><body class="lost"><img src="/assets/octo.webp" alt="" width="160" height="195">'
+          '<title>Page not found — OctoTechnology</title><link rel="icon" href="/assets/favicon.ico" sizes="48x48"><link rel="stylesheet" href="/style.css"></head><body class="lost"><img src="/assets/octo.webp" alt="" width="160" height="195">'
           '<h1>This page isn’t here</h1><a class="btn" href="/">OctoTechnology home</a></body></html>\n')
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{url(l)}</loc></url>\n" for l in LANGS) + "</urlset>\n")
