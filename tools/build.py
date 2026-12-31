@@ -67,11 +67,15 @@ TAPE = "".join(f'<path class="{c}" d="{WAVE}"/>' for c in ("t-edge", "t-body", "
 VIDEOS = {"yt_en": ["bEHJvqeY7do", "1Apke6_GItw", "m4APx9CTZGc"], "yt_sk": ["E8UerQ-d4yY", "r7MAVkxqp_U", "zXyL-duy-zs"], "yt_cs": []}   # обложки: assets/yt/<id>.webp
 
 
+# слои кота показываем вместе: иначе на медленной сети лапа появляется раньше тела
+WAIT = '<script>(function(s){var c=s.parentNode,i=[].slice.call(c.querySelectorAll("img")),n=i.length,ok=function(){c.classList.remove("wait")};c.classList.add("wait");i.forEach(function(e){var d=function(){--n||ok()};if(e.complete)d();else e.onload=e.onerror=d});setTimeout(ok,8000)})(document.currentScript)</script>'
+
+
 def live_mark(a):
     """Марк машет лапой и моргает. Слои делает ../mark/tools/live_cats.py (поза host), здесь их копия; движение в style.css."""
     c = json.loads((ROOT / "content/mark-live.json").read_text(encoding="utf-8"))
     return '<span class="mark-img live-cat">' + "".join(
-        f'<img class="{k}" src="{a}live/mark-{k}.webp" alt="" width="{v["w"]}" height="{v["h"]}" style="{v["css"]}">' for k, v in c.items()) + "</span>"
+        f'<img class="{k}" src="{a}live/mark-{k}.webp" alt="" width="{v["w"]}" height="{v["h"]}" style="{v["css"]}">' for k, v in c.items()) + WAIT + "</span>"
 
 
 def page(lang):

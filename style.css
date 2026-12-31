@@ -74,6 +74,7 @@ h1 { font-size: clamp(38px, 5vw, 66px); }
 /* живой Марк: слои двигает видеокарта (только transform и opacity) */
 .live-cat { position: relative; display: block; transform-origin: 50% 100%; animation: sway-cat 3.4s ease-in-out infinite alternate; }
 .live-cat img { position: absolute; max-width: none; } .live-cat .body { position: relative; }
+.live-cat.wait img { visibility: hidden; }   /* пока не загрузятся все слои */
 .live-cat .line, .live-cat .arm { will-change: transform; animation: wave 5s ease-in-out infinite; }
 .live-cat .lids { opacity: 0; will-change: opacity; animation: blink 4.4s linear infinite; }
 @keyframes sway-cat { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg) scale(1.015, .975); } }
